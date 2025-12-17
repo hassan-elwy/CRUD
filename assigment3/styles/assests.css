@@ -1,0 +1,137 @@
+html:root{
+    margin: 0;
+    padding: 0;
+    
+box-sizing: border-box;
+}
+nav.navbar
+{
+    padding-inline: 150px;
+}
+body
+{
+    background-color: whitesmoke;
+}
+main
+{
+    padding-inline: 150px;
+}
+.profile
+{
+    width:70px;
+}
+
+img
+{
+    width: 100%;
+}
+.main_style
+{
+    color:white ;
+    background-image:radial-gradient(#5C35F8,#6333F9)
+}
+
+.ghostWrite
+{
+    font-size: 12px;
+    color: grey;
+}
+nav button.btn
+{
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    
+    background-image: linear-gradient(to right,blueviolet,#5339F7);
+
+}
+
+.card
+{
+    width:30%;
+}
+
+.C1
+{
+    color:white;
+}
+.C2
+{
+    color:white;
+    background-image: linear-gradient(to top left,orange,orangered);
+}
+.C3
+{
+    color: white;
+    background-image: linear-gradient(to top left, crimson,red);
+}
+
+.in{
+    margin-block: 20px;
+
+}
+input
+{
+    box-shadow: 0 0 1px 0;
+}
+
+.profile-viewer
+{
+    width: 100%;
+}
+.ProfilePhoto
+{
+    color: white;
+    font-weight: 700;
+   background-image: linear-gradient(to left top ,orangered,orange);
+}
+.spacer
+{
+    width: 50%;
+}
+
+
+@media screen and (max-width:1000px) {
+    main{
+        padding: 10%;
+    }
+    nav.navbar{
+        padding-inline: 0;
+    }
+    .card
+    {
+        width: 100%;
+    }
+    .spacer
+    {
+        width: 100%;
+    }
+    .profile-viewer
+    {
+        width: 100%;
+    }
+    
+}
+
+.fa-envelope
+{
+    color: #7F22FE;
+}
+
+.fa-location-dot
+{
+    color:#009966;
+}
+.logo .fa-heartbeat
+{
+    color: crimson;
+}
+.fa-star
+{
+    color: gold;
+}
+.fa-phone
+{
+    color: seagreen;
+}
+

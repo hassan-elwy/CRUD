@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles/fontawesome-free-7.1.0-web/css/all.min.css">
+    <link rel="stylesheet" href="./styles/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles/assests.css">
+    <link href="
+https://cdn.jsdelivr.net/npm/sweetalert2@11.26.10/dist/sweetalert2.min.css
+" rel="stylesheet">
+</head>
+
+<body>
+
+
+    <nav class="navbar navbar-expand-lg bg-white">
+        <div class="container-fluid d-flex justify-content-between">
+
+
+            <div class="navbar-brand d-flex">
+
+                <div class="logo main_style p-2 rounded-4 fs-4 d-flex justify-content-center align-items-center">
+                    <i class="fa-solid fa-address-book "></i>
+                </div>
+                <div class="logoWrapper px-2">
+                    <h4 class=" p-0 m-0 " style="font-weight:700;">Contact<span style="color:blueviolet;">Hub</span>
+                    </h4>
+                    <p class="p-0 m-0 ghostWrite">Smart Contact Manager</p>
+                </div>
+            </div>
+
+
+
+
+            <div class="RHS">
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                    <div class="navbar-nav">
+                        <button type="button" onclick="reset()" class="btn btn-sm px-3  rounded-3"
+                            data-bs-toggle="modal" data-bs-target="#GetForm">+ Add contact</button>
+                        <a class="nav-link" href="#"><i class="fa-solid fa-bell"></i></a>
+                        <a class="nav-link" href="#"><i class="fa-solid fa-gear"></i></a>
+
+                        <div class="profile">
+                            <div class="container rounded-3">
+                                <div class="somethin overflow-hidden rounded-3">
+
+                                    <img src="./images/avatar-4.jpg" alt="">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <main class="py-4" id="main">
+        <div class="cardCollection d-flex flex-wrap justify-content-evenly">
+
+            <div class="card rounded-4 shadow ">
+                <div class="card-body d-flex">
+
+                    <div class="C1 bg-primary  p-3 rounded-4 fs-4 d-flex justify-content-center align-items-center">
+                        <i class="fa-solid fa-people-group "></i>
+                    </div>
+                    <div class="logoWrapper px-2">
+                        <p class=" p-0 m-0 fs-6 ghostWrite">Total</p>
+                        <h4 id="people_counter"></h4>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card rounded-4 shadow">
+                <div class="card-body d-flex">
+
+                    <div class="C2  text-white  p-3 rounded-4 fs-4 d-flex justify-content-center align-items-center">
+                        <i class="fa-solid fa-star "></i>
+                    </div>
+                    <div class="logoWrapper px-2">
+                        <p class=" p-0 m-0 fs-6 ghostWrite">Total</p>
+                        <h4 id="fav_counter"></h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card rounded-4 shadow">
+                <div class="card-body d-flex">
+
+                    <div class="C3 p-3 rounded-4 fs-4 d-flex justify-content-center align-items-center">
+                        <i class="fa-solid fa-heartbeat "></i>
+                    </div>
+                    <div class="logoWrapper px-2">
+                        <p class=" p-0 m-0 fs-6 ghostWrite">Total</p>
+                        <h4 id="emg_counter"></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="d-grid">
+
+            <div class="row">
+                <div class="Dashboard py-5 col-12 col-xl-8 " id="main">
+                    <h1>All contacts</h1>
+                    <p class="ghostWrite">Manage and organize your contacts</p>
+                    <input type="search" oninput="display()" placeholder="name,number,etc" class="rounded-2 p-2 w-100 border-0 shadow-none" name="search" id="search">
+
+                    <div class="profile-viewer d-flex flex-column flex-xl-row flex-wrap " id="viewer">
+                        
+                    </div>
+
+                </div>
+
+                <aside class="col-12 p-5 col-xl-4 d-flex flex-column justify-content-evenly">
+
+                    <div class="favourites card w-100" style="height:150px; overflow:hidden;;">
+                        <div class="card-header  bg-body-secondary">
+
+                            <div class="card bg-transparent p-0 border-0  rounded-4 w-100">
+                                <div class="card-body p-0 d-flex align-items-center">
+
+                                    <div class="C2 text-white rounded-2 fs-6 d-flex justify-content-center align-items-center"
+                                        style="padding: 10px;">
+                                        <i class="fa-solid fa-star "></i>
+                                    </div>
+                                    <div class="logoWrapper px-2">
+                                        <H6>Favourites</H6>
+                                        <p class=" p-0 m-0 fs-6 ghostWrite">Quick access to starred contacts</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                        <div class="card-body overflow-y-scroll" id="fav_body">
+                            <div class="card bg-transparent p-0 border-0 my-2 rounded-4 w-100">
+                                <div class="card-body p-0 d-flex align-items-center">
+
+                                    <div class="C3 text-white rounded-2 fs-6 d-flex justify-content-center align-items-center"
+                                        style="padding: 10px;">
+                                        <i class="fa-solid fa-heartbeat "></i>
+                                    </div>
+                                    <div class="logoWrapper px-2">
+                                        <H6>Favourites</H6>
+                                        <p class=" p-0 m-0 fs-6 ghostWrite">Quick access to starred contacts</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                             <div class="card bg-transparent p-0 border-0  rounded-4 w-100 my-2">
+                                <div class="card-body p-0 d-flex align-items-center">
+
+                                    <div class="C3 text-white rounded-2 fs-6 d-flex justify-content-center align-items-center"
+                                        style="padding: 10px;">
+                                        <i class="fa-solid fa-heartbeat "></i>
+                                    </div>
+                                    <div class="logoWrapper px-2">
+                                        <H6 >Favourites</H6>
+                                        <p class=" p-0 m-0 fs-6 ghostWrite">Quick access to starred contacts</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="emergency card w-100"  style="height:150px;">
+                        <div class="card-header  bg-body-secondary">
+
+                            <div class="card bg-transparent p-0 border-0  rounded-4 w-100">
+                                <div class="card-body p-0 d-flex align-items-center ">
+
+                                    <div class="C3 text-white rounded-2 fs-6 d-flex justify-content-center align-items-center"
+                                        style="padding: 10px;">
+                                        <i class="fa-solid fa-heartbeat "></i>
+                                    </div>
+                                    <div class="logoWrapper px-2">
+                                        <H6>Favourites</H6>
+                                        <p class=" p-0 m-0 fs-6 ghostWrite">Quick access to starred contacts</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+                        <div class="card-body overflow-y-scroll" id="emg_body">
+                            <div class="card bg-transparent p-0 border-0  rounded-4 w-100 my-2">
+                                <div class="card-body p-0 d-flex align-items-center">
+
+                                    <div class="C3 text-white rounded-2 fs-6 d-flex justify-content-center align-items-center"
+                                        style="padding: 10px;">
+                                        <i class="fa-solid fa-heartbeat "></i>
+                                    </div>
+                                    <div class="logoWrapper px-2">
+                                        <H6>Favourites</H6>
+                                        <p class=" p-0 m-0 fs-6 ghostWrite">Quick access to starred contacts</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                              <div class="card bg-transparent p-0 border-0  rounded-4 w-100 my-2">
+                                <div class="card-body p-0 d-flex align-items-center">
+
+                                    <div class="C3 text-white rounded-2 fs-6 d-flex justify-content-center align-items-center"
+                                        style="padding: 10px;">
+                                        <i class="fa-solid fa-heartbeat "></i>
+                                    </div>
+                                    <div class="logoWrapper px-2">
+                                        <H6>Favourites</H6>
+                                        <p class=" p-0 m-0 fs-6 ghostWrite">Quick access to starred contacts</p>
+                                    </div>
+                                </div>
+
+                            </div> 
+                        </div>
+                    </div>
+
+
+                </aside>
+            </div>
+        </div>
+
+
+    </main>
+
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="GetForm" tabindex="-1" aria-labelledby="GetFormLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="GetFormLabel">Add contact data</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="forming" onformchange="reset()" onsubmit="FormConfirmed(this)">
+                        <div class="in -1 d-flex justify-content-center align-items-center flex-column" >
+                            <div class="frame d-flex justify-content-center align-items-center border border-1 rounded-circle bg-primary" style="width: 100px; height: 100px;">
+
+                                <i class="fa-solid fa-user fs-1 text-white"></i>
+                            </div>
+                            <label for="Photo">your photo</label>
+                            <input type="file" class="w-50 m-auto btn d-block rounded-3 bg-body-tertiary border-0" name="Photo" id="Photo" >
+                        </div>
+                        <div class="in -1">
+
+                            <label for="Name" class="fs-5 d-block">Full name </label>
+                            <input type="text" oninput="UnConfirmedInput(this)"
+                                class="w-100 rounded-3 bg-body-tertiary form-control  p-2" name="Name" id="Name">
+                        </div>
+                        <div class="in -2">
+
+                            <label for="Phone" class="fs-5 d-block">Phone Number </label>
+                            <input type="tel" oninput="UnConfirmedInput(this)"
+                                class="w-100 rounded-3  bg-body-tertiary form-control is-invalid p-2" name="Phone" id="Phone">
+                        </div>
+                        <div class="in -3">
+
+                            <label for="Email" class="fs-5 d-block">Email </label>
+                            <input type="email" oninput="UnConfirmedInput(this)"
+                                class="w-100 rounded-3 bg-body-tertiary form-control is-invalid p-2" name="Email" id="Email">
+                        </div>
+                        <div class="in -4">
+
+                            <label for="Address" class="fs-5 d-block">Address </label>
+                            <input type="text" oninput="UnConfirmedInput(this)"
+                                class="w-100 rounded-3 bg-body-tertiary form-control   p-2" name="Address" id="Address">
+                        </div>
+                        <div class="in -5">
+
+                            <label for="Group" class="fs-5 d-block">Group </label>
+                            <select type="text" class="w-100 rounded-3 bg-body-tertiary border-2 p-2 rounded-3 "
+                                style="border-color: rebeccapurple;" name="Group" id="Group">
+                                <optgroup>
+                                    <option value="Family">Family</option>
+                                    <option value="Friends">Friends</option>
+                                    <option value="Works">Works</option>
+                                    <option value="school">school</option>
+                                    <option value="Others">Others</option>
+
+
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="in -6">
+                            <label for="notes" class="fs-5">Notes:</label>
+                            <textarea class="w-100" name="notes" id="notes"></textarea>
+                        </div>
+                        <div class="in -7">                      
+                            <input type="checkbox"  oninput="UnConfirmedChecks(this)" class="shadow-none" style="width: 50px;scale:2;" id="isfav" name="isfav">
+                            <label for="isfav"><i class="fa-solid fa-star"></i>Favourites</label>    
+                             <input type="checkbox" oninput="UnConfirmedChecks(this)" class="shadow-none" style="width: 50px;scale:2;" id="isemg" name="isemg">
+                            <label for="isemg"><i class="fa-solid fa-heartbeat"></i>emergency</label>    
+                        </div>
+
+                        <div class="modal-footer d-flex flex-nowrap">
+                            <button type="submit" class="btn btn-primary w-50 d-inline-block">Save changes</button>
+                            <button type="reset" class="btn bg-body-secondary w-50 d-inline-block"
+                                data-bs-dismiss="modal">Close</button>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="./js/bootstrap.bundle.min.js"></script>
+<script src="./main.js"></script>
+
+</html>
